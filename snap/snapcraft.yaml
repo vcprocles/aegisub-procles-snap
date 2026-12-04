@@ -1,6 +1,6 @@
 name: aegisub-procles
 base: core24
-version: 3.4.2-snap3
+version: 3.5.1-snap1
 summary: Advanced subtitle editor
 description: |
  Originally created as tool to make typesetting, particularly in anime
@@ -26,7 +26,7 @@ parts:
     plugin: cmake
     source-type: git
     source: https://github.com/wxWidgets/wxWidgets.git
-    source-tag: v3.2.10 
+    source-tag: v3.3.4 
     cmake-parameters:
       - -DCMAKE_INSTALL_PREFIX=/usr
       - -DCMAKE_BUILD_TYPE=Release
@@ -48,9 +48,9 @@ parts:
       #fix symlinks and wxconfig
       cd "$CRAFT_PART_INSTALL/usr/bin"
       rm -f wx-config wxrc
-      ln -s "../lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/wx/config/gtk3-unicode-3.2" wx-config
-      ln -s wxrc-3.2 wxrc
-      WX_CONF_SCRIPT="$CRAFT_PART_INSTALL/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/wx/config/gtk3-unicode-3.2"
+      ln -s "../lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/wx/config/gtk3-unicode-3.3" wx-config
+      ln -s wxrc-3.3 wxrc
+      WX_CONF_SCRIPT="$CRAFT_PART_INSTALL/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/wx/config/gtk3-unicode-3.3"
       if [ -f "$WX_CONF_SCRIPT" ]; then
         sed -i "s|^prefix=.*|prefix=\"$CRAFT_STAGE/usr\"|g" "$WX_CONF_SCRIPT"
         sed -i "s|^exec_prefix=.*|exec_prefix=\"$CRAFT_STAGE/usr\"|g" "$WX_CONF_SCRIPT"
@@ -72,9 +72,11 @@ parts:
       - --strip
       - -Denable_update_checker=false
       - -Dsystem_luajit=false
+      - -Dlibportal=enabled
+
     source-type: git
     source: https://github.com/TypesettingTools/Aegisub
-    source-tag: v3.4.2
+    source-tag: v3.5.1
     override-pull: |
       craftctl default
       meson subprojects download luajit
@@ -88,10 +90,10 @@ parts:
       version_h_path="${builddir}/git_version.h"
       cat << 'HDR' > "${version_h_path}"
       #define BUILD_GIT_VERSION_NUMBER 0
-      #define BUILD_GIT_VERSION_STRING "3.4.2"
+      #define BUILD_GIT_VERSION_STRING "3.5.1"
       #define TAGGED_RELEASE 1
-      #define INSTALLER_VERSION "3.4.2"
-      #define RESOURCE_BASE_VERSION 3, 4, 2
+      #define INSTALLER_VERSION "3.5.1"
+      #define RESOURCE_BASE_VERSION 3, 5, 1
       HDR
       exit 0
       EOF
@@ -120,6 +122,7 @@ parts:
       - libpulse-dev
       - libicu-dev
       - autopoint
+      - libportal-gtk3-dev
     stage-packages:
       - libass9
       - libboost-chrono1.83.0
@@ -136,6 +139,7 @@ parts:
       - libpulse0
       - libsndio7.0
       - libuchardet0
+      - libportal-gtk3-1
       #for downloading depcontrol
       - curl
       - wget
@@ -167,7 +171,7 @@ apps:
       LUA_CPATH: "$SNAP_USER_DATA/.aegisub/automation/include/?.so;$SNAP/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/lua/5.1/?.so;;"
     command: usr/bin/aegisub
     desktop: usr/share/applications/org.aegisub.Aegisub.desktop
-    common-id: aegisub.desktop
+    common-id: org.aegisub.Aegisub
     plugs:
       - audio-playback
       - home
