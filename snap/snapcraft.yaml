@@ -161,6 +161,11 @@ parts:
     organize:
       install_depcontrol.sh: bin/
 
+layout:
+  /usr/share/aegisub:
+    bind: $SNAP/usr/share/aegisub
+
+
 apps:
   aegisub-procles:
     extensions: [gnome]
